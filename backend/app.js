@@ -6,6 +6,7 @@ const express = require('express')
 const cors = require('cors')
 const path = require('path')
 const conectarMongoDB = require('./config/db')
+const authRoutes = require('./routes/authRoutes') //rutas de autenticacion
 
 // crea la instancia de express
 const app = express()
@@ -13,6 +14,9 @@ const app = express()
 // configura los middlewares
 app.use(cors())
 app.use(express.json())
+
+//configura las rutas de autenticacion
+app.use('/auth',authRoutes)
 
 // permite acceder a las fotografias de los productos
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
