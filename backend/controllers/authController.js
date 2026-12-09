@@ -4,6 +4,7 @@
 const bcrypt= require('bcryptjs')
 const jwt= require('jsonwebtoken')
 const Usuario = require ('../models/Usuario')
+const { esTextoValido } = require('../utils/validators')
 
 //funcion para registrar un usuario nuevo
 async function registrarUsuario(req,res){
@@ -25,10 +26,18 @@ async function registrarUsuario(req,res){
             })
         }
 
-        //normalizamos el correo electronico 
+        //validamos que el nombre no supere el largo maximo permitido
+        if(!esTextoValido(nombre,60))
+        {
+            return res.status(400).json({
+                mensaje: 'El nombre no puede superar los 60 caracteres'
+            })
+        }
+
+        //normalizamos el correo electronico
         const emailNormalizado = email.trim ().toLowerCase()
 
-        //validacion del formato de correo 
+        //validacion del formato de correo
         if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailNormalizado))
         {
             return res.status(400).json({
