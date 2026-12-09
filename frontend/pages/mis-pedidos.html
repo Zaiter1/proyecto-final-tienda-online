@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mis pedidos | Tienda Online</title>
+
+    <!-- Importamos los estilos de carrito y pedidos -->
+    <link rel="stylesheet" href="../css/pedidos.css">
+</head>
+
+<body>
+
+    <!-- Barra de navegacion -->
+    <header class="barra">
+        <a href="../index.html" class="marca">Tienda Online</a>
+
+        <nav class="barra-enlaces">
+            <a href="mis-pedidos.html" aria-current="page">Mis pedidos</a>
+            <a href="carrito.html">
+                Carrito (<span data-contador-carrito>0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+
+        <h1>Historial de compras</h1>
+
+        <!-- Contenedor para mensajes de error -->
+        <p id="mensaje" class="mensaje" role="status"></p>
+
+        <!-- Mensaje cuando el usuario no tiene pedidos -->
+        <section id="pedidos-vacio" class="vacio" hidden>
+            <p>Todavía no has realizado ningún pedido.</p>
+            <a href="../index.html" class="boton">Ver productos</a>
+        </section>
+
+        <!-- Lista de pedidos -->
+        <section id="pedidos-lista" class="pedidos-lista"></section>
+
+    </main>
+
+    <!-- carrito.js aporta el contador y las funciones compartidas -->
+    <script src="../js/carrito.js"></script>
+    <script src="../js/pedidos.js"></script>
+
+</body>
+</html>
