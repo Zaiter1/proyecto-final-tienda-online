@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Carrito | Tienda Online</title>
+
+    <!-- Importamos los estilos de carrito y pedidos -->
+    <link rel="stylesheet" href="../css/pedidos.css">
+</head>
+
+<body>
+
+    <!-- Barra de navegacion -->
+    <header class="barra">
+        <a href="../index.html" class="marca">Tienda Online</a>
+
+        <nav class="barra-enlaces">
+            <a href="mis-pedidos.html">Mis pedidos</a>
+            <a href="carrito.html" aria-current="page">
+                Carrito (<span data-contador-carrito>0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+
+        <h1>Carrito de compras</h1>
+
+        <!-- Contenedor para mensajes de error o exito -->
+        <p id="mensaje" class="mensaje" role="status"></p>
+
+        <!-- Mensaje cuando el carrito esta vacio -->
+        <section id="carrito-vacio" class="vacio" hidden>
+            <p>Tu carrito está vacío.</p>
+            <a href="../index.html" class="boton">Ver productos</a>
+        </section>
+
+        <!-- Lista de productos del carrito -->
+        <section id="carrito-lista" class="carrito-lista"></section>
+
+        <!-- Resumen y acciones del carrito -->
+        <section id="carrito-resumen" class="carrito-resumen" hidden>
+            <p class="resumen-total">
+                Total:
+                <strong id="carrito-total">$0.00</strong>
+            </p>
+
+            <p class="texto-secundario">
+                El total final se confirma con los precios y el stock actuales al realizar el pedido.
+            </p>
+
+            <div class="acciones">
+                <button type="button" id="vaciar-carrito" class="boton boton-secundario">
+                    Vaciar carrito
+                </button>
+
+                <button type="button" id="confirmar-pedido" class="boton">
+                    Confirmar pedido
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Importamos la logica del carrito -->
+    <script src="../js/carrito.js"></script>
+
+</body>
+</html>
