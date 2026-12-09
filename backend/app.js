@@ -8,6 +8,7 @@ const path = require('path')
 const conectarMongoDB = require('./config/db')
 const authRoutes = require('./routes/authRoutes') //rutas de autenticacion
 const pedidoRoutes = require('./routes/pedidoRoutes') // rutas de pedidos
+const productoRoutes = require('./routes/productoRoutes') // rutas de productos
 
 // crea la instancia de express
 const app = express()
@@ -18,6 +19,9 @@ app.use(express.json())
 
 //configura las rutas de autenticacion
 app.use('/auth',authRoutes)
+
+// configura las rutas de productos
+app.use('/productos', productoRoutes)
 
 // configura las rutas de pedidos
 app.use('/pedidos', pedidoRoutes)
