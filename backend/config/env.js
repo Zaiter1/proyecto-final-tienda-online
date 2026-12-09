@@ -1,7 +1,6 @@
-// variables de entorno que la aplicacion necesita para funcionar
+
 const VARIABLES_REQUERIDAS = ['MONGODB_URI', 'JWT_SECRET']
 
-// comprueba al arrancar que no falte ninguna variable obligatoria
 function validarEntorno() {
     const faltantes = VARIABLES_REQUERIDAS.filter(
         (nombre) => !process.env[nombre] || !process.env[nombre].trim()
