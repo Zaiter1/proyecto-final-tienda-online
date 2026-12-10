@@ -1,0 +1,220 @@
+
+/* Miguel Zaiter 2025-0928 */
+
+/* Variables para mantener una identidad visual consistente */
+:root {
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-background: #f1f5f9;
+    --color-card: #ffffff;
+    --color-text: #1e293b;
+    --color-secondary: #64748b;
+    --color-border: #cbd5e1;
+    --color-error: #b91c1c;
+    --color-success: #15803d;
+}
+
+/* Reiniciamos los estilos predeterminados */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos generales de la pagina */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    min-height: 100vh;
+}
+
+/* Centramos el contenido de autenticacion */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+/* Nombre de la tienda */
+.auth-brand {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.auth-brand h1 {
+    color: var(--color-primary);
+    font-size: 28px;
+}
+
+/* Tarjeta que contiene el formulario */
+.auth-card {
+    background-color: var(--color-card);
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Titulo del formulario */
+.auth-card h2 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+/* Descripcion debajo del titulo */
+.auth-description {
+    text-align: center;
+    color: var(--color-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Contenedor de cada campo */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+/* Etiquetas de los campos */
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Campos de entrada */
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 16px;
+    color: var(--color-text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Estilo al seleccionar un campo */
+.form-group input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Texto de ejemplo dentro de los campos */
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+/* Boton principal del formulario */
+.auth-button {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* Efecto al pasar el cursor sobre el boton */
+.auth-button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* Estilo cuando el boton esta desactivado */
+.auth-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Enlaces entre registro e inicio de sesion */
+.auth-link {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 22px;
+    color: var(--color-secondary);
+}
+
+.auth-link a {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* Enlace para regresar a la tienda */
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: var(--color-secondary);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--color-primary);
+}
+
+/* Contenedor de mensajes */
+.mensaje {
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    border-radius: 8px;
+}
+
+/* Ocultamos el contenedor si no tiene contenido */
+.mensaje:empty {
+    display: none;
+}
+
+/* Mensajes de error */
+.mensaje.error {
+    background-color: #fee2e2;
+    color: var(--color-error);
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+/* Mensajes de exito */
+.mensaje.exito {
+    background-color: #dcfce7;
+    color: var(--color-success);
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+/* Adaptamos el diseño a dispositivos moviles */
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 20px 15px;
+    }
+
+    .auth-card {
+        padding: 24px 20px;
+    }
+
+    .auth-brand h1 {
+        font-size: 24px;
+    }
+
+    .auth-card h2 {
+        font-size: 23px;
+    }
+}
