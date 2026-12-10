@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de administración</title>
+    <link rel="stylesheet" href="../css/catalogo.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <!-- Barra de navegación del proyecto -->
+   <header class="admin-header">
+        <a href="../index.html" class="admin-marca">Tienda Online</a>
+
+        <nav class="barra-enlaces" id="navegacion" data-base="../"></nav>
+    </header>
+
+    <main class="admin-container">
+        <h1 class="admin-titulo">Panel de administración</h1>
+
+        <!-- Mensajes de confirmación y error -->
+        <p id="mensaje" role="status"></p>
+
+        <!-- Formulario para crear y editar productos -->
+        <section class="admin-section">
+
+            <h2 id="titulo-formulario">Crear producto</h2>
+
+            <form id="producto-form" enctype="multipart/form-data">
+
+                <input type="hidden" id="producto-id">
+
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required>
+
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion" name="descripcion" required></textarea>
+
+                <label for="precio">Precio</label>
+                <input type="number" id="precio" name="precio"
+                       min="0.01" step="0.01" required>
+
+                <label for="categoria">Categoría</label>
+                <input type="text" id="categoria" name="categoria" required>
+
+                <label for="stock">Stock</label>
+                <input type="number" id="stock" name="stock"
+                       min="0" step="1" required>
+
+                <label for="imagen">Foto del producto</label>
+                <input type="file" id="imagen" name="imagen" accept="image/*">
+
+                <div class="acciones">
+                    <button type="submit" id="guardar-producto">
+                        Guardar producto
+                    </button>
+
+                    <button type="button" id="cancelar-edicion" hidden>
+                        Cancelar edición
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Tabla de productos existentes -->
+        <section class="admin-section">
+
+            <h2>Gestión de productos</h2>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Foto</th>
+                            <th>Nombre</th>
+                            <th>Precio</th>
+                            <th>Categoría</th>
+                            <th>Stock</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabla-productos"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Tabla de pedidos realizados por los clientes -->
+        <section class="admin-section">
+
+            <h2>Gestión de pedidos</h2>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Productos</th>
+                            <th>Fecha</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabla-pedidos"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../js/carrito.js"></script>
+    <script src="../js/navegacion.js"></script>
+    <script src="../js/admin.js"></script>
+
+</body>
+</html>
