@@ -84,7 +84,7 @@ async function crearPedido(req, res) {
                 await devolverStock(descontados)
                 const sinStock = await Producto.findById(id).select('nombre stock')
 
-                return res.status(409).json({
+                return res.status(400).json({
                     mensaje: `Stock insuficiente para ${sinStock ? sinStock.nombre : 'un producto'}`
                         + (sinStock ? `. Disponible: ${sinStock.stock}` : '')
                 })

@@ -176,6 +176,7 @@ Estas credenciales son exclusivamente para fines de demostración y pruebas.
 | POST | /auth/registro | Registrar usuario | Público |
 | POST | /auth/login | Iniciar sesión | Público |
 | GET | /productos | Listar productos | Público |
+| GET | /productos/categorias | Listar categorías | Público |
 | GET | /productos/:id | Consultar producto | Público |
 | POST | /productos | Crear producto | Admin |
 | PUT | /productos/:id | Actualizar producto | Admin |

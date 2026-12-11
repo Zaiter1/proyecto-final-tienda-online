@@ -20,7 +20,7 @@ const productos = [
         precio: 2200,
         categoria: 'Periféricos',
         stock: 20,
-        imagen: '/uploads/mouse.jpg'
+        imagen: '/uploads/Mouse.jpg'
     },
     {
         nombre: 'Teclado mecánico RGB',

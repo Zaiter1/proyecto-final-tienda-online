@@ -63,5 +63,25 @@ function verificarAdmin(req,res,next){
     next()
 }
 
+// Middleware para verificar el rol del cliente
+function verificarCliente(req, res, next) {
+
+    // Verifica que el usuario esté autenticado
+    if (!req.usuario) {
+        return res.status(401).json({
+            mensaje: 'Usuario no autenticado'
+        })
+    }
+
+    // Restringe el acceso a usuarios con rol cliente
+    if (req.usuario.rol !== 'cliente') {
+        return res.status(403).json({
+            mensaje: 'Acceso denegado. Se necesita el rol de cliente'
+        })
+    }
+
+    next()
+}
+
 //exportamos los middlewares para usarlos en las rutas
-module.exports = {verificarToken,verificarAdmin}
+module.exports = {verificarToken, verificarAdmin, verificarCliente}
