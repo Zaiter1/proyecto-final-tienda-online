@@ -8,16 +8,16 @@ const {
     obtenerPedidos,
     actualizarEstadoPedido
 } = require('../controllers/pedidoController')
-const { verificarToken, verificarAdmin } = require('../middlewares/authMiddleware')
+const { verificarToken, verificarAdmin, verificarCliente } = require('../middlewares/authMiddleware')
 
 const router = express.Router()
 
 // crea un pedido con los productos del carrito (usuario autenticado)
-router.post('/', verificarToken, crearPedido)
+router.post('/', verificarToken, verificarCliente, crearPedido)
 
 // historial de compras del usuario autenticado
 // va antes de /:id para que "mis-pedidos" no se tome como un id
-router.get('/mis-pedidos', verificarToken, obtenerMisPedidos)
+router.get('/mis-pedidos', verificarToken, verificarCliente, obtenerMisPedidos)
 
 // lista todos los pedidos (admin)
 router.get('/', verificarToken, verificarAdmin, obtenerPedidos)
