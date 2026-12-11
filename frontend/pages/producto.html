@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle del producto | Tienda Online</title>
+    <link rel="icon" href="data:,">
+
+    <!-- Estilos del catalogo y del detalle -->
+    <link rel="stylesheet" href="../css/catalogo.css">
+</head>
+
+<body>
+
+    <!-- Barra de navegacion (se completa con js/navegacion.js segun la sesion) -->
+    <header class="barra">
+        <a href="../index.html" class="marca">Tienda Online</a>
+        <nav class="barra-enlaces" id="navegacion" data-base="../"></nav>
+    </header>
+
+    <main class="contenedor">
+
+        <a href="../index.html" class="enlace-volver">← Volver al catálogo</a>
+
+        <!-- Mensajes de error o exito -->
+        <p id="mensaje" class="mensaje" role="status"></p>
+
+        <!-- Se llena con js/producto.js -->
+        <section id="detalle" class="detalle" hidden>
+            <img id="detalle-imagen" class="detalle-imagen" alt="">
+
+            <div class="detalle-info">
+                <span id="detalle-categoria" class="tarjeta-categoria"></span>
+                <h1 id="detalle-nombre"></h1>
+                <p id="detalle-precio" class="precio"></p>
+                <p id="detalle-descripcion" class="detalle-descripcion"></p>
+                <p id="detalle-stock" class="stock"></p>
+
+                <div class="detalle-acciones">
+                    <input type="number" id="detalle-cantidad" min="1" value="1" aria-label="Cantidad">
+                    <button type="button" id="detalle-agregar" class="boton">Agregar al carrito</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/carrito.js"></script>
+    <script src="../js/navegacion.js"></script>
+    <script src="../js/producto.js"></script>
+
+</body>
+</html>

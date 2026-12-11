@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Catálogo | Tienda Online</title>
+    <link rel="icon" href="data:,">
+
+    <!-- Estilos del catalogo -->
+    <link rel="stylesheet" href="css/catalogo.css">
+</head>
+
+<body>
+
+    <!-- Barra de navegacion (se completa con js/navegacion.js segun la sesion) -->
+    <header class="barra">
+        <a href="index.html" class="marca">Tienda Online</a>
+        <nav class="barra-enlaces" id="navegacion" data-base=""></nav>
+    </header>
+
+    <main class="contenedor">
+
+        <h1>Productos tecnológicos</h1>
+
+        <!-- Buscador por nombre y filtro por categoria -->
+        <form class="filtros" id="filtros" role="search">
+            <input type="search" id="buscar" placeholder="Buscar por nombre..." aria-label="Buscar por nombre" autocomplete="off">
+
+            <select id="categoria" aria-label="Filtrar por categoría">
+                <option value="">Todas las categorías</option>
+            </select>
+        </form>
+
+        <!-- Mensajes de error o exito -->
+        <p id="mensaje" class="mensaje" role="status"></p>
+
+        <!-- Cuando no hay resultados -->
+        <section id="sin-resultados" class="vacio" hidden>
+            <p>No se encontraron productos con esos filtros.</p>
+        </section>
+
+        <!-- Tarjetas de productos -->
+        <section id="productos" class="productos-grid"></section>
+
+    </main>
+
+    <script src="js/carrito.js"></script>
+    <script src="js/navegacion.js"></script>
+    <script src="js/catalogo.js"></script>
+
+</body>
+</html>
